@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智能记账 · 月度报告</title>
+<link rel="stylesheet" href="/static/style.css?v=__V__">
+</head>
+<body>
+<div class="topbar">
+  <a class="logo" href="/"><span>📒</span>智能记账</a>
+  <nav>
+    <a href="/">首页</a>
+    <a href="/ledger">流水</a>
+    <a href="/recognize">票据识别</a>
+    <a href="/recurring">周期记账</a>
+    <a href="/trends">趋势</a>
+    <a href="/profile">个人信息</a>
+    <button id="logoutBtn" type="button">登出</button>
+  </nav>
+</div>
+<div class="wrap wide">
+  <div class="card" id="listCard">
+    <div class="stats-head">
+      <div>
+        <h1>📅 月度报告</h1>
+        <p class="sub">每月 1 日自动结算上月支出；也可随时手动结算或重新结算。</p>
+      </div>
+      <button class="btn ghost" id="settlePrevBtn" type="button">立即结算上月</button>
+    </div>
+    <div class="msg" id="listMsg"></div>
+    <div id="settleList"><p class="sub empty">还没有已结算的月份</p></div>
+  </div>
+
+  <div class="card" id="reportCard" hidden>
+    <div class="stats-head">
+      <div>
+        <h1 id="reportTitle">月度报告</h1>
+        <p class="sub" id="settledAtText"></p>
+      </div>
+      <div>
+        <button class="btn ghost" id="backBtn" type="button">返回列表</button>
+        <button class="btn ghost" id="resettleBtn" type="button">重新结算</button>
+        <button class="btn ghost" id="exportReportBtn" type="button">⬇️ 导出 CSV</button>
+      </div>
+    </div>
+    <div class="stats-total"><span id="rSymbol">¥</span> <span id="rTotal">0.00</span></div>
+    <p class="sub" id="rSummary"></p>
+    <div class="report-3col" id="r3col" hidden>
+      <div><span class="k">支出</span><b class="out" id="r3out">0.00</b></div>
+      <div><span class="k">收入</span><b class="in" id="r3in">0.00</b></div>
+      <div><span class="k">结余</span><b id="r3bal">0.00</b></div>
+    </div>
+    <p class="sub" id="rCompare"></p>
+    <div id="rBudgetBox" hidden>
+      <div class="progress"><div class="bar" id="rBudgetBar"></div></div>
+      <p class="hint" id="rBudgetText"></p>
+    </div>
+    <div class="msg" id="reportMsg"></div>
+    <h2>分类支出</h2>
+    <div class="breakdown" id="rCategories"></div>
+    <div class="cat-bars" id="rCatBars"></div>
+    <h2>支付方式</h2>
+    <div class="breakdown" id="rMethods"></div>
+    <h2>每日支出（分类彩色堆叠）</h2>
+    <div class="daybars" id="rDays"></div>
+    <div id="rDayTableSec" hidden>
+      <h2>每日收支明细</h2>
+      <div id="rDayTable"></div>
+    </div>
+    <div id="rCrossSec" hidden>
+      <h2>分类 × 支付方式（支出）</h2>
+      <div id="rCross"></div>
+    </div>
+    <div id="rMerchantSec" hidden>
+      <h2>商家 TOP</h2>
+      <div id="rMerchants"></div>
+    </div>
+    <div id="rTagSec" hidden>
+      <h2>标签统计（支出）</h2>
+      <div class="breakdown" id="rTags"></div>
+    </div>
+    <h2>大额支出 TOP5</h2>
+    <div id="rTop"></div>
+  </div>
+</div>
+<footer>结算快照保存在本机 · 修改账目后可重新结算</footer>
+<script src="/static/colors.js?v=__V__"></script>
+<script src="/static/reports.js?v=__V__"></script>
+</body>
+</html>

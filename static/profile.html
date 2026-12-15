@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智能记账 · 个人信息</title>
+<link rel="stylesheet" href="/static/style.css?v=__V__">
+</head>
+<body>
+<div class="topbar">
+  <a class="logo" href="/"><span>📒</span>智能记账</a>
+  <nav>
+    <a href="/">首页</a>
+    <a href="/ledger">流水</a>
+    <a href="/reports">月报</a>
+    <a href="/recurring">周期记账</a>
+    <a href="/trends">趋势</a>
+    <button id="logoutBtn" type="button">登出</button>
+  </nav>
+</div>
+<div class="wrap">
+  <div class="card">
+    <h1>个人信息</h1>
+    <p class="sub">用户名 <b id="usernameText">—</b> · 注册于 <span id="createdAtText">—</span></p>
+    <form id="profileForm">
+      <label for="nickname">昵称</label>
+      <input id="nickname" maxlength="16" required>
+      <label for="email">邮箱（选填）</label>
+      <input id="email" type="email" maxlength="254" placeholder="用于后续账单提醒（可选）">
+      <div class="grid">
+        <div>
+          <label for="currency">默认币种</label>
+          <select id="currency"></select>
+        </div>
+        <div>
+          <label for="monthlyLimit">月支出上限（选填）</label>
+          <input id="monthlyLimit" type="number" min="0" step="0.01" placeholder="留空表示不设上限">
+        </div>
+        <div>
+          <label for="theme">界面主题</label>
+          <select id="theme">
+            <option value="default">默认绿</option>
+            <option value="warm">暖阳橙</option>
+            <option value="forest">森林绿</option>
+            <option value="violet">典雅紫</option>
+            <option value="dark">夜间模式</option>
+          </select>
+        </div>
+      </div>
+      <p class="hint">达到上限 80% 时预警、超出时告警，首页横幅提醒（可点「知道了」收起）。</p>
+      <div id="colorSec" hidden>
+        <label>分类配色（多色彩识别）</label>
+        <p class="hint">每个分类拥有专属颜色，列表、流水、图表同步显示；自定义分类自动分配颜色，可在此修改。</p>
+        <div class="color-grid" id="colorGrid"></div>
+      </div>
+      <div id="budgetSec" hidden>
+        <label>分类月预算（选填）</label>
+        <p class="hint">为每个分类单独设置每月预算，留空表示不限。首页分类显示「已用 / 预算」进度，达到 100% 时横幅告警（可单独收起）。</p>
+        <div class="budget-grid" id="budgetGrid"></div>
+      </div>
+      <button class="btn" type="submit">保存</button>
+      <div class="msg" id="profileMsg"></div>
+    </form>
+  </div>
+  <div class="card">
+    <h2>整库备份与恢复</h2>
+    <p class="sub">一键导出全部账目、周期规则与个人设置为 JSON 文件；恢复导入只新增、不覆盖现有数据。</p>
+    <a class="btn ghost" id="backupBtn" href="/api/backup" download>⬇️ 下载完整备份（JSON）</a>
+    <div class="backup-restore">
+      <label for="restoreFile">从备份恢复</label>
+      <input id="restoreFile" type="file" accept=".json,application/json">
+      <div class="filter-ops">
+        <button class="btn ghost" id="restorePreviewBtn" type="button">预览校验</button>
+        <button class="btn" id="restoreConfirmBtn" type="button" hidden>确认导入</button>
+      </div>
+      <div class="msg" id="restoreMsg"></div>
+      <div id="restoreResult"></div>
+    </div>
+    <p class="hint">备份不含票据原图与回收站；恢复时账目来源标记为「备份导入」，个人设置段仅供参考、不会自动应用。</p>
+  </div>
+  <div class="card">
+    <h2>修改密码</h2>
+    <p class="sub">修改成功后所有已登入设备将退出，需重新登入。</p>
+    <form id="passwordForm">
+      <label for="oldPassword">旧密码</label>
+      <input id="oldPassword" type="password" autocomplete="current-password" maxlength="64" required>
+      <label for="newPassword">新密码</label>
+      <input id="newPassword" type="password" autocomplete="new-password" maxlength="64" placeholder="8–64 位" required>
+      <button class="btn ghost" type="submit">修改密码</button>
+      <div class="msg" id="passwordMsg"></div>
+    </form>
+  </div>
+</div>
+<footer>数据仅保存在本机 · 外网经加密隧道访问</footer>
+<script src="/static/colors.js?v=__V__"></script>
+<script src="/static/profile.js?v=__V__"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智能记账 · 回收站</title>
+<link rel="stylesheet" href="/static/style.css?v=__V__">
+</head>
+<body>
+<div class="topbar">
+  <a class="logo" href="/"><span>📒</span>智能记账</a>
+  <nav>
+    <a href="/">首页</a>
+    <a href="/ledger">流水</a>
+    <a href="/reports">月报</a>
+    <a href="/recurring">周期记账</a>
+    <a href="/trends">趋势</a>
+    <a href="/profile">个人信息</a>
+    <button id="logoutBtn" type="button">登出</button>
+  </nav>
+</div>
+<div class="wrap wide">
+  <div class="card">
+    <div class="stats-head">
+      <div>
+        <h1>🗑️ 回收站</h1>
+        <p class="sub" id="trashSub">删除的账目在此保留 30 天，可随时恢复；到期自动彻底清理。</p>
+      </div>
+      <button class="btn ghost danger-btn" id="emptyBtn" type="button" disabled>清空回收站</button>
+    </div>
+    <div class="msg" id="trashMsg"></div>
+    <div id="trashList"><p class="sub empty">加载中…</p></div>
+  </div>
+</div>
+<footer>恢复后账目立即回到流水与统计 · 彻底删除不可找回</footer>
+<script src="/static/colors.js?v=__V__"></script>
+<script src="/static/trash.js?v=__V__"></script>
+</body>
+</html>

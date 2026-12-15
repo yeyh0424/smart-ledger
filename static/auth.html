@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智能记账 · 登入</title>
+<link rel="stylesheet" href="/static/style.css?v=__V__">
+</head>
+<body>
+<div class="topbar"><a class="logo" href="/"><span>📒</span>智能记账</a></div>
+<div class="wrap">
+  <div class="card">
+    <h1>欢迎使用智能记账</h1>
+    <p class="sub">票据拍照自动识别 · 每月自动结算 · 支出上限提醒</p>
+    <div class="tabs">
+      <button id="tabLogin" class="on" type="button">登入</button>
+      <button id="tabRegister" type="button">注册</button>
+    </div>
+    <form id="authForm">
+      <label for="username">用户名</label>
+      <input id="username" autocomplete="username" maxlength="20" placeholder="2–20 位字母/数字/下划线/中文" required>
+      <div id="nicknameRow" hidden>
+        <label for="nickname">昵称（选填）</label>
+        <input id="nickname" maxlength="16" placeholder="显示名称，默认同用户名">
+      </div>
+      <label for="password">密码</label>
+      <input id="password" type="password" autocomplete="current-password" maxlength="64" placeholder="8–64 位" required>
+      <button class="btn block" id="submitBtn" type="submit">登入</button>
+      <div class="msg" id="msg"></div>
+    </form>
+  </div>
+  <footer>数据仅保存在本机 · 外网经加密隧道访问</footer>
+</div>
+<script src="/static/colors.js?v=__V__"></script>
+<script src="/static/auth.js?v=__V__"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智能记账 · 周期记账</title>
+<link rel="stylesheet" href="/static/style.css?v=__V__">
+</head>
+<body>
+<div class="topbar">
+  <a class="logo" href="/"><span>📒</span>智能记账</a>
+  <nav>
+    <a href="/">首页</a>
+    <a href="/ledger">流水</a>
+    <a href="/reports">月报</a>
+    <a href="/trends">趋势</a>
+    <a href="/profile">个人信息</a>
+    <button id="logoutBtn" type="button">登出</button>
+  </nav>
+</div>
+<div class="wrap wide">
+  <div class="card">
+    <h1 id="formTitle">🔁 周期记账</h1>
+    <p class="sub">房租、订阅、话费等固定账目设一次，每月指定日 09:00（北京时间）自动入账；当月只生成一次，可暂停/恢复。</p>
+    <form id="ruleForm">
+      <input type="hidden" id="editId">
+      <div class="form-grid">
+        <div>
+          <label for="kind">类型</label>
+          <select id="kind">
+            <option value="expense">支出</option>
+            <option value="income">收入</option>
+          </select>
+        </div>
+        <div>
+          <label for="amount">金额</label>
+          <input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+        </div>
+        <div>
+          <label for="dayOfMonth">每月日期（1–28 日）</label>
+          <input id="dayOfMonth" type="number" min="1" max="28" step="1" placeholder="如：1" required>
+        </div>
+        <div>
+          <label for="category">分类/用途</label>
+          <input id="category" list="categoryList" maxlength="12" placeholder="如：居住（可自定义）" required>
+          <datalist id="categoryList"></datalist>
+        </div>
+        <div>
+          <label for="payMethod">支付方式</label>
+          <select id="payMethod"></select>
+        </div>
+        <div>
+          <label for="merchant">商家/地点（选填）</label>
+          <input id="merchant" maxlength="40" placeholder="如：房东">
+        </div>
+        <div>
+          <label for="tags">标签（选填，逗号分隔，最多 5 个）</label>
+          <input id="tags" maxlength="80" placeholder="如：固定支出">
+        </div>
+        <div>
+          <label for="reimburse">报销状态</label>
+          <select id="reimburse">
+            <option value="none">无需报销</option>
+            <option value="pending">待报销</option>
+            <option value="done">已报销</option>
+          </select>
+        </div>
+      </div>
+      <label for="note">备注（选填）</label>
+      <input id="note" maxlength="200" placeholder="如：每月房租">
+      <button class="btn" id="saveBtn" type="submit">创建规则</button>
+      <button class="btn ghost" id="cancelEditBtn" type="button" hidden>取消编辑</button>
+      <div class="msg" id="ruleMsg"></div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>📋 我的周期规则</h2>
+    <div id="ruleList"><p class="sub empty">加载中…</p></div>
+  </div>
+</div>
+<footer>到期未在线也没关系：下次打开页面或后台巡检会自动补记</footer>
+<script src="/static/colors.js?v=__V__"></script>
+<script src="/static/recurring.js?v=__V__"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智能记账 · 趋势洞察</title>
+<link rel="stylesheet" href="/static/style.css?v=__V__">
+</head>
+<body>
+<div class="topbar">
+  <a class="logo" href="/"><span>📒</span>智能记账</a>
+  <nav>
+    <a href="/">首页</a>
+    <a href="/ledger">流水</a>
+    <a href="/reports">月报</a>
+    <a href="/recurring">周期记账</a>
+    <a href="/profile">个人信息</a>
+    <button id="logoutBtn" type="button">登出</button>
+  </nav>
+</div>
+<div class="wrap wide">
+  <div class="card">
+    <div class="stats-head">
+      <div>
+        <h1>📈 趋势洞察</h1>
+        <p class="sub" id="rangeLabel">实时聚合账目，不影响月报结算快照</p>
+      </div>
+      <select id="monthsSel" class="month-picker">
+        <option value="6">近 6 个月</option>
+        <option value="12" selected>近 12 个月</option>
+        <option value="24">近 24 个月</option>
+      </select>
+    </div>
+    <div class="trend-summary" id="trendSummary"></div>
+    <div id="trendChart"><p class="sub empty">加载中…</p></div>
+    <div class="trend-legend">
+      <span><i class="lg" style="background:#e05d5d"></i>支出</span>
+      <span><i class="lg" style="background:#2fa36b"></i>收入</span>
+      <span><i class="lg line" style="background:#3b82c4"></i>结余</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎨 分类趋势对比</h2>
+    <p class="sub">勾选 2–4 个分类，对比每月支出走势（颜色与全站分类配色一致）。</p>
+    <div class="cat-pick" id="catPick"></div>
+    <div class="filter-ops">
+      <button class="btn" id="catApplyBtn" type="button">对比所选分类</button>
+      <button class="btn ghost" id="catClearBtn" type="button">清除对比</button>
+      <span class="msg" id="catMsg"></span>
+    </div>
+    <div id="catChart"></div>
+    <div class="trend-legend" id="catLegend"></div>
+  </div>
+</div>
+<footer>趋势为实时统计口径 · 月报数字以结算快照为准</footer>
+<script src="/static/colors.js?v=__V__"></script>
+<script src="/static/trends.js?v=__V__"></script>
+</body>
+</html>

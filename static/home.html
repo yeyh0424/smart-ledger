@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智能记账 · 首页</title>
+<link rel="stylesheet" href="/static/style.css?v=__V__">
+</head>
+<body>
+<div class="topbar">
+  <a class="logo" href="/"><span>📒</span>智能记账</a>
+  <nav>
+    <a href="/ledger">流水</a>
+    <a href="/reports">月报</a>
+    <a href="/recurring">周期记账</a>
+    <a href="/trends">趋势</a>
+    <a href="/profile">个人信息</a>
+    <button id="logoutBtn" type="button">登出</button>
+  </nav>
+</div>
+<div class="wrap wide">
+  <div id="alertBanner" hidden></div>
+  <div class="card">
+    <div class="stats-head">
+      <div>
+        <h1 id="greeting">你好</h1>
+        <p class="sub" id="monthLabel">本月支出</p>
+      </div>
+      <div class="stats-tools">
+        <input id="monthPicker" type="month" class="month-picker">
+        <button id="speakBtn" type="button" class="btn ghost">🔊 语音播报</button>
+      </div>
+    </div>
+    <div class="stats-total"><span id="currencySymbol">¥</span> <span id="totalText">0.00</span></div>
+    <p class="sub" id="countText">共 0 笔</p>
+    <p class="sub" id="incomeText" hidden></p>
+    <div id="budgetBox" hidden>
+      <div class="progress"><div class="bar" id="budgetBar"></div></div>
+      <p class="hint" id="budgetText"></p>
+    </div>
+    <div class="donut-wrap" id="donutBox" hidden>
+      <div id="donutSvg"></div>
+      <div class="donut-legend" id="donutLegend"></div>
+    </div>
+    <div class="breakdown" id="breakdown"></div>
+  </div>
+
+  <div class="card">
+    <h2 id="formTitle">✍️ 记一笔</h2>
+    <form id="entryForm">
+      <input type="hidden" id="editId">
+      <div class="form-grid">
+        <div>
+          <label for="kind">类型</label>
+          <select id="kind">
+            <option value="expense">支出</option>
+            <option value="income">收入</option>
+          </select>
+        </div>
+        <div>
+          <label for="amount">金额</label>
+          <input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+        </div>
+        <div>
+          <label for="category">分类/用途</label>
+          <input id="category" list="categoryList" maxlength="12" placeholder="如：餐饮（可自定义）" required>
+          <datalist id="categoryList"></datalist>
+        </div>
+        <div>
+          <label for="merchant">商家/地点（选填）</label>
+          <input id="merchant" maxlength="40" placeholder="如：全家便利店">
+        </div>
+        <div>
+          <label for="payMethod">支付方式</label>
+          <select id="payMethod"></select>
+        </div>
+        <div>
+          <label for="spentAt">时间</label>
+          <input id="spentAt" type="datetime-local" required>
+        </div>
+        <div>
+          <label for="tags">标签（选填，逗号分隔，最多 5 个）</label>
+          <input id="tags" maxlength="80" placeholder="如：出差, 可报销">
+        </div>
+        <div>
+          <label for="reimburse">报销状态</label>
+          <select id="reimburse">
+            <option value="none">无需报销</option>
+            <option value="pending">待报销</option>
+            <option value="done">已报销</option>
+          </select>
+        </div>
+      </div>
+      <label for="note">备注（选填）</label>
+      <input id="note" maxlength="200" placeholder="商家、用途等补充说明">
+      <button class="btn" id="saveBtn" type="submit">保存</button>
+      <button class="btn ghost" id="cancelEditBtn" type="button" hidden>取消编辑</button>
+      <div class="msg" id="entryMsg"></div>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="stats-head">
+      <h2>📋 账单明细</h2>
+      <div class="filters">
+        <select id="filterCategory"><option value="">全部分类</option></select>
+        <select id="filterMethod"><option value="">全部方式</option></select>
+      </div>
+    </div>
+    <div id="entryList"></div>
+    <div class="pager">
+      <button class="btn ghost" id="prevBtn" type="button">上一页</button>
+      <span id="pageText" class="hint">第 1/1 页</span>
+      <button class="btn ghost" id="nextBtn" type="button">下一页</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="tile">
+      <span class="tag">已上线</span>
+      <h3>📷 票据识别</h3>
+      <p>上传小票/账单截图，多文件批量识别用途、金额、支付方式与时间。</p>
+      <a class="btn ghost tile-btn" href="/recognize">去识别</a>
+    </div>
+    <div class="tile">
+      <span class="tag">已上线</span>
+      <h3>📅 每月结算</h3>
+      <p>每月自动结算上月收支，月报含分类×方式交叉表、商家 TOP、标签统计，可导出 CSV。</p>
+      <a class="btn ghost tile-btn" href="/reports">看月报</a>
+    </div>
+    <div class="tile">
+      <span class="tag">已上线</span>
+      <h3>🔔 上限提醒</h3>
+      <p>达到月支出上限 80% 预警、超出即时告警，首页横幅即时提醒。</p>
+    </div>
+    <div class="tile">
+      <span class="tag">已上线</span>
+      <h3>📜 账单流水</h3>
+      <p>按日分组收支小计，关键词/日期/金额/标签组合筛选，一键导出 CSV。</p>
+      <a class="btn ghost tile-btn" href="/ledger">看流水</a>
+    </div>
+    <div class="tile">
+      <span class="tag">已上线</span>
+      <h3>🔁 周期记账</h3>
+      <p>房租、订阅等固定账目设一次，每月指定日自动入账，可暂停/恢复。</p>
+      <a class="btn ghost tile-btn" href="/recurring">去设置</a>
+    </div>
+    <div class="tile">
+      <span class="tag">已上线</span>
+      <h3>⬆️ 批量与导入</h3>
+      <p>流水页勾选批量删除/修改分类·标签·报销状态；CSV 预览确认后批量导入。</p>
+      <a class="btn ghost tile-btn" href="/ledger">去批量</a>
+    </div>
+    <div class="tile">
+      <span class="tag">已上线</span>
+      <h3>📈 趋势洞察</h3>
+      <p>近 12 个月收支结余趋势、储蓄率、最高/最低消费月，可选 2–4 个分类对比。</p>
+      <a class="btn ghost tile-btn" href="/trends">看趋势</a>
+    </div>
+    <div class="tile">
+      <span class="tag">已上线</span>
+      <h3>🗑️ 回收站与备份</h3>
+      <p>删除的账目进回收站保留 30 天可恢复；个人页面一键整库 JSON 备份与恢复。</p>
+      <a class="btn ghost tile-btn" href="/trash">回收站</a>
+    </div>
+  </div>
+</div>
+<footer>数据仅保存在本机 · 外网经加密隧道访问</footer>
+<script src="/static/colors.js?v=__V__"></script>
+<script src="/static/home.js?v=__V__"></script>
+</body>
+</html>

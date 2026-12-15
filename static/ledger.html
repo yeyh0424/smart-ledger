@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智能记账 · 账单流水</title>
+<link rel="stylesheet" href="/static/style.css?v=__V__">
+</head>
+<body>
+<div class="topbar">
+  <a class="logo" href="/"><span>📒</span>智能记账</a>
+  <nav>
+    <a href="/">首页</a>
+    <a href="/recognize">票据识别</a>
+    <a href="/reports">月报</a>
+    <a href="/recurring">周期记账</a>
+    <a href="/trends">趋势</a>
+    <a href="/profile">个人信息</a>
+    <button id="logoutBtn" type="button">登出</button>
+  </nav>
+</div>
+<div class="wrap wide">
+  <div class="card">
+    <div class="stats-head">
+      <div>
+        <h1>📜 账单流水</h1>
+        <p class="sub" id="rangeLabel">按日分组 · 组合筛选 · 一键导出</p>
+      </div>
+      <div class="stats-tools">
+        <a class="btn ghost" id="trashBtn" href="/trash">🗑️ 回收站</a>
+        <button class="btn ghost" id="exportBtn" type="button">⬇️ 导出 CSV</button>
+      </div>
+    </div>
+    <div class="filter-grid">
+      <div>
+        <label for="fMonth">月份</label>
+        <input id="fMonth" type="month">
+      </div>
+      <div>
+        <label for="fFrom">起始日期（选填，与结束成对）</label>
+        <input id="fFrom" type="date">
+      </div>
+      <div>
+        <label for="fTo">结束日期</label>
+        <input id="fTo" type="date">
+      </div>
+      <div>
+        <label for="fKind">类型</label>
+        <select id="fKind">
+          <option value="">全部</option>
+          <option value="expense">支出</option>
+          <option value="income">收入</option>
+        </select>
+      </div>
+      <div>
+        <label for="fQ">关键词（商家/备注/分类/标签）</label>
+        <input id="fQ" maxlength="40" placeholder="如：全家">
+      </div>
+      <div>
+        <label for="fMin">最小金额</label>
+        <input id="fMin" type="number" min="0" step="0.01" placeholder="不限">
+      </div>
+      <div>
+        <label for="fMax">最大金额</label>
+        <input id="fMax" type="number" min="0" step="0.01" placeholder="不限">
+      </div>
+      <div>
+        <label for="fCategory">分类</label>
+        <select id="fCategory"><option value="">全部分类</option></select>
+      </div>
+      <div>
+        <label for="fMethod">支付方式</label>
+        <select id="fMethod"><option value="">全部方式</option></select>
+      </div>
+      <div>
+        <label for="fTag">标签（精确匹配）</label>
+        <input id="fTag" maxlength="12" placeholder="如：出差">
+      </div>
+      <div>
+        <label for="fReimburse">报销状态</label>
+        <select id="fReimburse">
+          <option value="">全部</option>
+          <option value="none">无需报销</option>
+          <option value="pending">待报销</option>
+          <option value="done">已报销</option>
+        </select>
+      </div>
+    </div>
+    <div class="filter-ops">
+      <button class="btn" id="applyBtn" type="button">筛选</button>
+      <button class="btn ghost" id="resetBtn" type="button">重置</button>
+      <span class="msg" id="filterMsg"></span>
+    </div>
+    <div class="flow-summary" id="flowSummary" hidden>
+      <span>支出 <b class="out" id="sumOut">0.00</b></span>
+      <span>收入 <b class="in" id="sumIn">0.00</b></span>
+      <span>结余 <b id="sumBal">0.00</b></span>
+      <span class="hint" id="sumCount"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="bulk-bar" id="bulkBar">
+      <label class="bulk-check"><input type="checkbox" id="selectAll"> 全选本页</label>
+      <span class="hint" id="bulkCount">已选 0 条</span>
+      <button class="btn ghost" id="bulkEditBtn" type="button" disabled>批量修改</button>
+      <button class="btn ghost danger-btn" id="bulkDelBtn" type="button" disabled>批量删除</button>
+    </div>
+    <div class="bulk-edit" id="bulkEditPanel" hidden>
+      <p class="hint">留空的字段不修改。标签将整体替换（用、或逗号分隔，最多 5 个）。</p>
+      <div class="filter-grid">
+        <div>
+          <label for="bCategory">改为分类</label>
+          <input id="bCategory" maxlength="12" placeholder="不改则留空">
+        </div>
+        <div>
+          <label for="bTags">改为标签</label>
+          <input id="bTags" maxlength="80" placeholder="不改则留空">
+        </div>
+        <div>
+          <label for="bReimburse">改为报销状态</label>
+          <select id="bReimburse">
+            <option value="">不改</option>
+            <option value="none">无需报销</option>
+            <option value="pending">待报销</option>
+            <option value="done">已报销</option>
+          </select>
+        </div>
+      </div>
+      <div class="filter-ops">
+        <button class="btn" id="bulkApplyBtn" type="button">应用修改</button>
+        <button class="btn ghost" id="bulkCancelBtn" type="button">取消</button>
+        <span class="msg" id="bulkMsg"></span>
+      </div>
+    </div>
+    <div id="flowList"><p class="sub empty">加载中…</p></div>
+    <div class="pager">
+      <button class="btn ghost" id="prevBtn" type="button">上一页</button>
+      <span id="pageText" class="hint">第 1/1 页</span>
+      <button class="btn ghost" id="nextBtn" type="button">下一页</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⬆️ CSV 导入</h2>
+    <p class="sub">支持本站导出的 13 列 CSV，或简化模板（时间/类型/金额/分类/商家地点/支付方式/标签/报销状态/备注）。先预览再确认入账，单次最多 2000 行、2MB。</p>
+    <div class="filter-ops">
+      <input type="file" id="importFile" accept=".csv,text/csv">
+      <button class="btn" id="importPreviewBtn" type="button">解析预览</button>
+      <button class="btn ghost" id="importConfirmBtn" type="button" disabled>确认导入</button>
+      <a class="btn ghost" id="tplBtn" href="/api/entries/import/template">下载模板</a>
+    </div>
+    <div class="msg" id="importMsg"></div>
+    <div id="importResult"></div>
+  </div>
+</div>
+<footer>导出为 UTF-8 CSV（含 BOM），Excel/WPS 可直接打开</footer>
+<script src="/static/colors.js?v=__V__"></script>
+<script src="/static/ledger.js?v=__V__"></script>
+</body>
+</html>
