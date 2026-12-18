@@ -20,7 +20,8 @@ RECEIPT = (
     "实付：86.50 元\n"
     "支付方式：支付宝\n"
 )
-QR_PNG = r"C:\Users\yeyhc\OneDrive\Desktop\qr站专属免登入二维码.png"
+# 任意二维码 PNG 即可（图片识别冒烟用）；可用环境变量 LEDGER_QR_PNG 指定
+QR_PNG = os.environ.get("LEDGER_QR_PNG", os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "qr.png"))
 
 
 def req(method, path, body=None, cookie=None, ctype="application/json", raw=False):

@@ -4,8 +4,9 @@ import os
 import shutil
 import sqlite3
 
-DB = r"G:\D盤部署\記帳站\data\ledger.db"
-UPLOAD_DIR = r"G:\D盤部署\記帳站\data\uploads"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DB = os.environ.get("LEDGER_DB", os.path.join(ROOT, "data", "ledger.db"))
+UPLOAD_DIR = os.environ.get("LEDGER_UPLOAD_DIR", os.path.join(ROOT, "data", "uploads"))
 
 c = sqlite3.connect(DB)
 print("before:", c.execute("SELECT username,nickname FROM users").fetchall())
